@@ -8,57 +8,36 @@ A professional tool for pricing European options and visualizing the Greeks usin
 
 ## Key Features
 
-- **Real-time Option Pricing**: Calculate Call and Put prices instantly using the Black-Scholes formula
-- **Complete Greeks Analysis**: Delta, Gamma, Theta, Vega, and Rho for both option types
-- **Interactive Heatmaps**: Visualize price sensitivity across Spot Price and Volatility dimensions
-- **Calculation History**: SQLite-backed storage of recent calculations for reference
-- **Clean UI**: Polished metric cards and responsive layout
+- **Real-time Option Pricing**: Calculate Call and Put prices instantly using the Black-Scholes formula.
+- **Complete Greeks Analysis**: Delta, Gamma, Theta, Vega, and Rho for both option types.
+  - *Note: Theta is calculated daily, and Vega/Rho are per 1% move (trader convention).*
+- **P&L Simulator**: Calculate Profit and Loss based on an original purchase price.
+- **Interactive Heatmaps**: Visualize price sensitivity across Spot Price and Volatility dimensions.
+- **Calculation History**: SQLite-backed storage of recent calculations.
+- **Clean UI**: iOS-style design with metric cards and responsive layout.
 
 ## Tech Stack
 
-- **Backend**: Python 3.10+, NumPy, SciPy
+- **Backend**: Python 3.10+, NumPy, SciPy, Pandas
 - **Frontend**: Streamlit
 - **Visualization**: Plotly
 - **Database**: SQLite
 
 ## Installation
 
-```bash
-git clone https://github.com/yourusername/black-scholes-dashboard.git
-cd black-scholes-dashboard
+Prerequisites: Python 3.10 or newer.
 
+```bash
+# Clone the repository
+git clone [https://github.com/Ronak-Mahajan/options-dashboard.git](https://github.com/Ronak-Mahajan/options-dashboard.git)
+cd options-dashboard
+
+# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
+# Install dependencies
 pip install -r requirements.txt
-```
 
-## Usage
-
-```bash
-streamlit run app.py
-```
-
-Navigate to `http://localhost:8501` in your browser.
-
-**Parameters:**
-- **Spot Price**: Current price of the underlying asset
-- **Strike Price**: Option exercise price
-- **Time to Expiry**: Time remaining until expiration (in years)
-- **Volatility**: Annualized volatility (%)
-- **Risk-Free Rate**: Annualized risk-free interest rate (%)
-
-## Project Structure
-
-```
-black-scholes-dashboard/
-├── app.py           # Streamlit application
-├── model.py         # Black-Scholes pricing engine
-├── database.py      # SQLite persistence layer
-├── requirements.txt
-└── README.md
-```
-
-## License
-
-MIT
+# Initialize the database
+python database.py
